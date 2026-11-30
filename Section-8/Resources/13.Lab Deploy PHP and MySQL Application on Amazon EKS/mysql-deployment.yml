@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+      - name: mysql-instance
+        image: 463646775279.dkr.ecr.ap-southeast-1.amazonaws.com/mysql-examimage:latest
+        ports:
+        - containerPort: 3306
