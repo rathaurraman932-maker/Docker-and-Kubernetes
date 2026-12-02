@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: phpapp-deployment  
+spec:
+  replicas: 2
+  selector: 
+    matchLabels:
+      app: phpapp-frontend
+  template: 
+    metadata: 
+      labels:
+        app: phpapp-frontend
+    spec: 
+      containers:
+      - name: phpapp-instance
+        image: public.ecr.aws/g5p3w9e3/phpapp:latest
+        ports:
+        - containerPort: 80

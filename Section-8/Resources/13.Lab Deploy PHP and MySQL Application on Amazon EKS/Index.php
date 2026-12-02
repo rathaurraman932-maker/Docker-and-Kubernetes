@@ -1,77 +1,109 @@
-```php
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="description" content="Displaying Employee Information">
+    <meta charset="UTF-8">
+    <meta name="description" content="Displaying list of employees">
+
     <link href="./lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Employees</title>
+
+    <title>List of Employees</title>
 </head>
 
 <body>
+
 <?php
-    $host_name = 'mysql-service';
-    $user = 'root';
-    $password = 'appusr@1090';
-    $database = 'empdb';
 
-    $connection = new mysqli($host_name, $user, $password, $database);
+$host_name = 'mysql-service';
+$user = 'appusr';
+$password = 'appusr@1090';
+$database = 'empdb';
 
-    if ($connection->connect_error) {
-        die("Database connection failed: " . $connection->connect_error);
-    }
+// Connect to MySQL
+$connection = new mysqli(
+    $host_name,
+    $user,
+    $password,
+    $database,
+    3306
+);
 
-    $statement = "SELECT Employee_ID, Employee_Name, Phone, Employee_Image
-                  FROM Employee_Information";
+// Check database connection
+if ($connection->connect_error) {
+    die("Connection failed: " . $connection->connect_error);
+}
 
-    $records = $connection->query($statement);
+// Fetch employee records
+$sql = "SELECT * FROM Employee_Information";
+$records = $connection->query($sql);
+
+// Check query
+if (!$records) {
+    die("Query failed: " . $connection->error);
+}
+
 ?>
-<h1> We are on the Pod
-      <?php
-      echo $_SERVER['SERVER_ADDR'];
-      ?>
-   </h1>
-<div class="container-sm">
+
+<div class="container-sm mt-4">
 
     <h1>Employees</h1>
-    <p class="lead">This is a list of Employees</p>
+
+    <p class="lead">This is a list of employees.</p>
 
     <table class="table table-striped table-bordered">
+
         <thead class="table-dark">
             <tr>
                 <th scope="col">Employee ID</th>
                 <th scope="col">Employee Name</th>
                 <th scope="col">Phone</th>
-                <th scope="col">Employee Image</th>
             </tr>
         </thead>
 
         <tbody>
-        <?php
-            if ($records && $records->num_rows > 0) {
-                while ($data = $records->fetch_assoc()) {
-        ?>
-            <tr>
-                <td><?php echo htmlspecialchars($data['Employee_ID']); ?></td>
-                <td><?php echo htmlspecialchars($data['Employee_Name']); ?></td>
-                <td><?php echo htmlspecialchars($data['Phone']); ?></td>
-                <td><?php echo htmlspecialchars($data['Employee_Image']); ?></td>
-            </tr>
-        <?php
-                }
-            } else {
-                echo "<tr><td colspan='4'>No employee records found.</td></tr>";
-            }
 
-            if ($records) {
-                $records->free();
-            }
+            <?php if ($records->num_rows > 0) { ?>
 
-            $connection->close();
-        ?>
+                <?php while ($data = $records->fetch_assoc()) { ?>
+
+                    <tr>
+                        <td>
+                            <?php echo htmlspecialchars($data['Employee_ID']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($data['Employee_Name']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($data['Phone']); ?>
+                        </td>
+                    </tr>
+
+                <?php } ?>
+
+            <?php } else { ?>
+
+                <tr>
+                    <td colspan="3" class="text-center">
+                        No employees found.
+                    </td>
+                </tr>
+
+            <?php } ?>
+
         </tbody>
+
     </table>
 
 </div>
+
+<?php
+
+// Close database connection
+$connection->close();
+
+?>
+
 </body>
 </html>
-```

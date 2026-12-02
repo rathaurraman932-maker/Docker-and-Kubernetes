@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: mysql-deployment
+spec:
+  replicas: 1 
+  selector: 
+    matchLabels:
+      app: mysql-backend
+  template: 
+    metadata: 
+      labels:
+        app: mysql-backend
+    spec: 
+      containers:
+      - name: mysql-instance
+        image: public.ecr.aws/g5p3w9e3/mysql-examimage:latest
+        ports:
+        - containerPort: 3306
+        volumeMounts:
+        - name: mysql-persistent-storage
+          mountPath: /var/lib/mysql
+      volumes:
+      - name: mysql-persistent-storage
+        persistentVolumeClaim:
+          claimName: mysql-ebs-claim
