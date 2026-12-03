@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: phpapp-deployment
+spec:
+  replicas: 2
+  selector: 
+    matchLabels:
+      app: phpapp-frontend
+  template: 
+    metadata: 
+      labels:
+        app: phpapp-frontend
+    spec: 
+      containers:
+      - name: phpapp-instance
+        image: appregistry343.azurecr.io/phpapp:v3
+        ports:
+        - containerPort: 80
