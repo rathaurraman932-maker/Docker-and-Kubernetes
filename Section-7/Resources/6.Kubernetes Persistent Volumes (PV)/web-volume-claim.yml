@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: 
+  name: web-data-volume-claim
+spec: 
+  volumeName: web-data-volume
+  accessModes:
+    - ReadOnlyMany
+  storageClassName: hostpath
+  resources:
+    requests:
+      storage: 1Gi
