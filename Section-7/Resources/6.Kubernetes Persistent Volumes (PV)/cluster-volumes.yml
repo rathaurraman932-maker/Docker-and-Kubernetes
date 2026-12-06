@@ -10,5 +10,5 @@ spec:
   accessModes: 
     - ReadOnlyMany
   hostPath:
-    path: /run/desktop/mnt/host/c/data
+    path: /host-data
     type: Directory

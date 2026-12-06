@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: web-data-volume
+spec:
+  capacity:
+    storage: 1Gi
+  volumeMode: Filesystem
+  storageClassName: hostpath
+  accessModes: 
+    - ReadOnlyMany
+  hostPath:
+    path: /host-data
+    type: Directory
