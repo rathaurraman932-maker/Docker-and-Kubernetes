@@ -27,18 +27,7 @@ spec:
             - name: ENV_VALUE
               value: "Hello from app.yaml"
             - name: DB_PASSWORD
-              value: "cGFzc3dvcmQ=" # base64 for 'password'
-          # env:
-          #   - name: ENV_VALUE
-          #     valueFrom:
-          #       configMapKeyRef:
-          #         name: hello-app-config
-          #         key: HELLO_APP_MESSAGE
-          #   - name: DB_PASSWORD
-          #     valueFrom:
-          #       secretKeyRef:
-          #         name: hello-db-secret
-          #         key: HELLO_DB_PASSWORD
+              value: "cGFzc3dvcmQ=" 
           ports:
             - containerPort: 3000
 ---
