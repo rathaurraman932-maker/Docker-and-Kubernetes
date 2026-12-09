@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: app1-hello
-          image: rrath753/hello-node:latest
+          image: rrath753/hello-spring:latest
 
           resources:
             limits:
@@ -25,7 +25,7 @@ spec:
               cpu: "250m"
           env:
             - name: ENV_VALUE
-              value: "Hello from app.yaml"
+              value: "Hello from spring app.yaml"
             - name: DB_PASSWORD
               value: "cGFzc3dvcmQ=" 
           ports:
@@ -41,4 +41,4 @@ spec:
   type: LoadBalancer
   ports:
     - port: 80
-      targetPort: 3000  
+      targetPort: 8080  
